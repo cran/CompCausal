@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="dcterms.date" content="2026-11-04">
+
+<title>Introduction: methodology and implementation</title>
+<style>
+
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+width: 0.8em;
+margin: 0 0.8em 0.2em -1em;  vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+}
+pre.numberSource { margin-left: 3em; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+
+div.csl-bib-body { }
+div.csl-entry {
+clear: both;
+}
+.hanging-indent div.csl-entry {
+margin-left:2em;
+text-indent:-2em;
+}
+div.csl-left-margin {
+min-width:2em;
+float:left;
+}
+div.csl-right-inline {
+margin-left:2em;
+padding-left:1em;
+}
+div.csl-indent {
+margin-left: 2em;
+}</style>
+
+
+
+
+<style type="text/css">body {
+background-color: #fff;
+margin: 1em auto;
+max-width: 700px;
+overflow: visible;
+padding-left: 2em;
+padding-right: 2em;
+font-family: "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 14px;
+line-height: 1.35;
+}
+table {
+margin: 1em auto;
+border-width: 1px;
+border-color: #DDDDDD;
+border-style: outset;
+border-collapse: collapse;
+}
+table th {
+border-width: 2px;
+padding: 5px;
+border-style: inset;
+}
+table td {
+border-width: 1px;
+border-style: inset;
+line-height: 18px;
+padding: 5px 5px;
+}
+table, table th, table td {
+border-left-style: none;
+border-right-style: none;
+}
+table thead, table tr.even {
+background-color: #f7f7f7;
+}
+p {
+margin: 0.5em 0;
+}
+blockquote {
+background-color: #f6f6f6;
+padding: 0.25em 0.75em;
+}
+hr {
+border-style: solid;
+border: none;
+border-top: 1px solid #777;
+margin: 28px 0;
+}
+dl {
+margin-left: 0;
+}
+dl dd {
+margin-bottom: 13px;
+margin-left: 13px;
+}
+dl dt {
+font-weight: bold;
+}
+ul {
+margin-top: 0;
+}
+ul li {
+list-style: circle outside;
+}
+ul ul {
+margin-bottom: 0;
+}
+pre, code {
+background-color: #f7f7f7;
+border-radius: 3px;
+color: #333;
+white-space: pre-wrap; 
+}
+pre {
+border-radius: 3px;
+margin: 5px 0px 10px 0px;
+padding: 10px;
+}
+pre:not([class]) {
+background-color: #f7f7f7;
+}
+code {
+font-family: Consolas, Monaco, 'Courier New', monospace;
+font-size: 85%;
+}
+p > code, li > code {
+padding: 2px 0px;
+}
+div.figure {
+text-align: center;
+}
+img {
+background-color: #FFFFFF;
+padding: 2px;
+border: 1px solid #DDDDDD;
+border-radius: 3px;
+border: 1px solid #CCCCCC;
+margin: 0 5px;
+}
+h1 {
+margin-top: 0;
+font-size: 35px;
+line-height: 40px;
+}
+h2 {
+border-bottom: 4px solid #f7f7f7;
+padding-top: 10px;
+padding-bottom: 2px;
+font-size: 145%;
+}
+h3 {
+border-bottom: 2px solid #f7f7f7;
+padding-top: 10px;
+font-size: 120%;
+}
+h4 {
+border-bottom: 1px solid #f7f7f7;
+margin-left: 8px;
+font-size: 105%;
+}
+h5, h6 {
+border-bottom: 1px solid #ccc;
+font-size: 105%;
+}
+a {
+color: #0033dd;
+text-decoration: none;
+}
+a:hover {
+color: #6666ff; }
+a:visited {
+color: #800080; }
+a:visited:hover {
+color: #BB00BB; }
+a[href^="http:"] {
+text-decoration: underline; }
+a[href^="https:"] {
+text-decoration: underline; }
+</style>
+</head>
+
+<body>
+
+
+<header id="title-block-header">
+<h1 class="title">Introduction: methodology and implementation</h1>
+
+<p class="date">2026-11-04</p>
+</header>
+
+
+<p>The <code>CompCausal</code> package provides tools for estimating causal effects in comprehensive cohort studies in the presence of unmeasured confounding and missing outcomes. The primary target of inference is the <strong>comprehensive cohort causal effect</strong> (CCCE), defined as the average causal effect in the entire study cohort.</p>
+<p>This vignette is organized into two sections:</p>
+<ol type="1">
+<li><p><strong>Methodology</strong>: an overview of the comprehensive cohort study design, causal estimands, identification assumptions, and estimation procedures.</p></li>
+<li><p><strong>Implementation</strong>: practical guidance on using the package functions to estimate the CCCE under user-specified sensitivity parameters.</p></li>
+</ol>
+<h1 id="methodology">Methodology</h1>
+<h2 id="comprehensive-cohort-study-design">Comprehensive Cohort Study design</h2>
+<p>The Comprehensive Cohort Study (CCS) design is a nested study design in which eligible individuals may choose to participate either in a randomized controlled trial (RCT) or in a parallel observational study (OBS). Participants in the RCT are randomly assigned to treatment, whereas participants in the OBS select their preferred treatment from the same treatment options available in the RCT. All participants are followed over time, and baseline covariates, treatment assignments, and outcomes are collected for the entire cohort.</p>
+<h2 id="causal-estimands">Causal estimands</h2>
+<p>Let <span class="math inline"><em>X</em></span> be baseline covariates, <span class="math inline"><em>R</em></span> randomization consent indicator (<span class="math inline">1</span> for RCT, <span class="math inline">0</span> for OBS), <span class="math inline"><em>T</em></span> binary treatment indicator, <span class="math inline"><em>Y</em></span> as outcome and <span class="math inline"><em>M</em></span> the missing outcome indicator (<span class="math inline"><em>M</em> = 1</span> if <span class="math inline"><em>Y</em></span> is observed, <span class="math inline"><em>M</em> = 0</span> if <span class="math inline"><em>Y</em></span> is missing). Let <span class="math inline"><em>O</em> = (<em>X</em>, <em>R</em>, <em>T</em>, <em>Y</em>)</span> be the full data without outcome missingness, and <span class="math inline"><em>Õ</em> = (<em>X</em>, <em>R</em>, <em>T</em>, <em>M</em>, <em>Y</em> : <em>M</em> = 1)</span> the observed data. Let <span class="math inline"><em>P</em></span> and <span class="math inline"><em>P̃</em></span> be the distribution of <span class="math inline"><em>O</em></span> and <span class="math inline"><em>Õ</em></span>.</p>
+<p>We further introduce the following notations:</p>
+<ul>
+<li><span class="math inline"><em>F̃</em><sub><em>t</em>, <em>r</em></sub>(<em>y</em>|<em>x</em>) = <em>P</em>(<em>Y</em> ≤ <em>y</em> ∣ <em>T</em> = <em>t</em>, <em>R</em> = <em>r</em>, <em>X</em> = <em>x</em>, <em>M</em> = 1)</span></li>
+<li><span class="math inline"><em>μ̃</em><sub><em>t</em>, <em>r</em></sub>(<em>h</em>(<em>Y</em>); <em>x</em>) = <em>E</em>[<em>h</em>(<em>Y</em>) ∣ <em>T</em> = <em>t</em>, <em>R</em> = <em>r</em>, <em>X</em> = <em>x</em>, <em>M</em> = 1]</span></li>
+<li><span class="math inline"><em>π</em><sub><em>t</em>, <em>r</em></sub>(<em>x</em>) = <em>P</em>(<em>T</em> = <em>t</em> ∣ <em>R</em> = <em>r</em>, <em>X</em> = <em>x</em>)</span></li>
+<li><span class="math inline"><em>g</em><sub><em>r</em></sub>(<em>x</em>) = <em>P</em>(<em>R</em> = <em>r</em> ∣ <em>X</em> = <em>x</em>)</span></li>
+<li><span class="math inline"><em>η</em><sub><em>m</em></sub>(<em>x</em>, <em>r</em>, <em>t</em>) = <em>P</em>(<em>M</em> = <em>m</em> ∣ <em>X</em> = <em>x</em>, <em>R</em> = <em>r</em>, <em>T</em> = <em>t</em>)</span></li>
+</ul>
+<p>Our causal estimand of interest is the <strong>comprehensive cohort causal effect</strong> (CCCE), <span class="math inline"><em>E</em>[<em>Y</em>(1)] − <em>E</em>[<em>Y</em>(0)]</span>, which represents the average causal effect in the entire study population. Estimation of the CCCE is based on inference for the marginal potential outcome mean <span class="math inline"><em>E</em>[<em>Y</em>(<em>t</em>)]</span>, for <span class="math inline"><em>t</em> ∈ {0, 1}</span>.</p>
+<h2 id="assumptions">Assumptions</h2>
+<ul>
+<li>Consistency: <span class="math inline"><em>Y</em>(<em>t</em>) = <em>Y</em></span> if <span class="math inline"><em>T</em> = <em>t</em></span>, for <span class="math inline"><em>t</em> = 0, 1</span>.</li>
+<li>Positivity: <span class="math inline">0 &lt; <em>P</em>(<em>T</em> = 1 ∣ <em>R</em> = 1) &lt; 1</span> and <span class="math inline">0 &lt; <em>P</em>(<em>T</em> = 1 ∣ <em>R</em> = 0, <em>X</em> = <em>x</em>) &lt; 1</span> for all <span class="math inline"><em>x</em></span> in the support of <span class="math inline"><em>X</em></span>.</li>
+<li>Randomization in RCT: <span class="math inline"><em>T</em> ⟂ {<em>Y</em>(<em>t</em>), <em>X</em>} ∣ <em>R</em> = 1</span>, for <span class="math inline"><em>t</em> = 0, 1</span>.</li>
+<li>Sensitivity Model for Unmeasured Confounding in the OBS: <span class="math display">$$dF(y(t) \mid T=1-t,R=0,X)  =  dF(y(t) \mid  T=t,R=0,X) \times  \frac{ \exp\{  \gamma_t s_t(y(t)) \} }{ \mu_{t, 0} (\exp\{  \gamma_t s_t(Y(t)) \}; X)}$$</span></li>
+<li>Missing-At-Random Assumption for Outcome: <span class="math inline"><em>M</em> ⟂ <em>Y</em> ∣ <em>T</em>, <em>X</em>, <em>R</em></span>.</li>
+</ul>
+<p>Under the preceding assumptions, the marginal potential outcome mean <span class="math inline"><em>E</em>[<em>Y</em>(<em>t</em>)]</span> is identified by</p>
+<p><span class="math inline"><em>ψ</em><sub><em>t</em>, 1</sub>(<em>P̃</em>)</span> and <span class="math inline"><em>ψ</em><sub><em>t</em>, 0</sub>(<em>P̃</em>; <em>γ</em><sub><em>t</em></sub>)</span> are the identifications of <span class="math inline"><em>E</em>[<em>Y</em>(<em>t</em>)|<em>R</em> = 1]</span> and <span class="math inline"><em>E</em>[<em>Y</em>(<em>t</em>)|<em>R</em> = 0]</span>. Details of estimations for <span class="math inline"><em>E</em>[<em>Y</em>(<em>t</em>)|<em>R</em> = 1]</span> and <span class="math inline"><em>E</em>[<em>Y</em>(<em>t</em>)|<em>R</em> = 0]</span> can be found in the paper. We define the <strong>randomized trial causal effect</strong> (RTCE) as <span class="math inline">RTCE = <em>ψ</em><sub>1, 1</sub>(<em>P̃</em>) − <em>ψ</em><sub>0, 1</sub>(<em>P̃</em>)</span>; and the <strong>patient preference causal effect</strong> (PPCE) as <span class="math inline">PPCE(<em>γ</em><sub>1</sub>, <em>γ</em><sub>0</sub>) = <em>ψ</em><sub>1, 0</sub>(<em>P̃</em>; <em>γ</em><sub>1</sub>) − <em>ψ</em><sub>0, 0</sub>(<em>P̃</em>; <em>γ</em><sub>0</sub>)</span>.</p>
+<h2 id="methods">Methods</h2>
+<p>Estimation of <span class="math inline"><em>ψ</em><sub><em>t</em></sub>(<em>P̃</em>; <em>γ</em><sub><em>t</em></sub>)</span> proceeds in four steps:</p>
+<ol type="1">
+<li>Derive the efficient influence function.</li>
+<li>Estimate the nuisance functions that characterize <span class="math inline"><em>P̃</em></span>.</li>
+<li>Construct a one-step estimator using sample splitting and truncation.</li>
+<li>Estimate the asymptotic variance and construct <span class="math inline">95%</span> confidence intervals.</li>
+</ol>
+<p>(1). Derive the efficient influence function for <span class="math inline"><em>ψ</em><sub><em>t</em></sub>(<em>P̃</em>; <em>γ</em><sub><em>t</em></sub>)</span>, denoted <span class="math inline"><em>ϕ</em><sub><em>t</em></sub>(<em>P̃</em>; <em>γ</em><sub><em>t</em></sub>)(<em>Õ</em>)</span></p>
+<p><span class="math display"><em>ϕ</em><sub><em>t</em></sub>(<em>P̃</em>; <em>γ</em><sub><em>t</em></sub>)(<em>Õ</em>) = <em>υ</em><sub><em>t</em>, 1</sub>(<em>P̃</em>)(<em>Õ</em>) × <em>P</em>(<em>R</em> = 1) + <em>υ</em><sub><em>t</em>, 0</sub>(<em>P̃</em>; <em>γ</em><sub><em>t</em></sub>)(<em>Õ</em>) × <em>P</em>(<em>R</em> = 0) − <em>ψ</em><sub><em>t</em></sub>(<em>P̃</em>; <em>γ</em><sub><em>t</em></sub>) ,</span></p>
+<p>where the exact form of <span class="math inline"><em>υ</em><sub><em>t</em>, 1</sub>(<em>P̃</em>)(<em>Õ</em>)</span> and <span class="math inline"><em>υ</em><sub><em>t</em>, 0</sub>(<em>P̃</em>; <em>γ</em><sub><em>t</em></sub>)(<em>Õ</em>)</span> can be found in the paper.</p>
+<p>(2). Estimate <span class="math inline"><em>P̃</em></span></p>
+<p>To construct a estimator for <span class="math inline"><em>E</em>[<em>Y</em>(<em>t</em>)]</span>, we need to estimate <span class="math inline"><em>π</em><sub><em>t</em>, <em>r</em></sub>(<em>X</em>)</span>, <span class="math inline"><em>η</em><sub>1</sub>(<em>X</em>, <em>r</em>, <em>t</em>)</span> and <span class="math inline"><em>F̃</em><sub><em>t</em>, <em>r</em></sub>(<em>y</em>|<em>X</em>)</span> for <span class="math inline"><em>r</em> = 0, 1</span>. The nuisance functions are estimated using methods that achieve sufficiently fast convergence rates to ensure asymptotic normality of the resulting estimator at the <span class="math inline">$\sqrt{n}$</span> rates. Specifically, we apply the generalized additive model (GAM) with a logistic link function <span class="citation" data-cites="hastie1990tibshirani">(<a href="#ref-hastie1990tibshirani" role="doc-biblioref"><span class="nocase">Hastie et al.</span> 1990</a>)</span> for <span class="math inline"><em>π</em><sub><em>t</em>, <em>r</em></sub>(<em>X</em>)</span> and <span class="math inline"><em>η</em><sub>1</sub>(<em>X</em>, <em>r</em>, <em>t</em>)</span> for <span class="math inline"><em>r</em> = 0, 1</span>. We apply the single index model <span class="citation" data-cites="chiang2012new">(<a href="#ref-chiang2012new" role="doc-biblioref">Chiang and Huang 2012</a>)</span> for <span class="math inline"><em>F̃</em><sub><em>t</em>, <em>r</em></sub>(<em>y</em>|<em>X</em>)</span> for <span class="math inline"><em>r</em> = 0, 1</span>. The conditional expectations <span class="math inline"><em>μ̃</em><sub><em>t</em>, 0</sub>(<em>Y</em>exp (<em>γ</em><sub><em>t</em></sub><em>s</em><sub><em>t</em></sub>(<em>Y</em>)); <em>X</em>)</span>, <span class="math inline"><em>μ̃</em><sub><em>t</em>, 0</sub>(exp (<em>γ</em><sub><em>t</em></sub><em>s</em><sub><em>t</em></sub>(<em>Y</em>)); <em>X</em>)</span> and <span class="math inline"><em>μ̃</em><sub><em>t</em>, <em>r</em></sub>(<em>Y</em>; <em>X</em>)</span> are subsequently computed via numerical integration.</p>
+<p>(3). Compute the one-step, truncated, split sample estimator</p>
+<p>We employ K-fold sample splitting together with tuning-free Huberization procedure <span class="citation" data-cites="tuning_wang_2021">(<a href="#ref-tuning_wang_2021" role="doc-biblioref">Wang et al. 2021</a>)</span> to truncate the estimated influence-function components: <span class="math inline">$\upsilon_{t, 1} \left(\widehat{\widetilde{P}}^{(-k)}\right) (\widetilde{O}_i)$</span> and <span class="math inline">$\upsilon_{t, 0}\left(\widehat{\widetilde{P}}^{(-k)} ; \gamma_t\right) (\widetilde{O}_i)$</span>.</p>
+<p> where <span class="math inline"><em>S</em><sub><em>i</em></sub></span> is the split membership of the <span class="math inline"><em>i</em></span>th observation (i.e, <span class="math inline"><em>S</em><sub><em>i</em></sub> ∈ {1, …, <em>K</em>}</span>).</p>
+<p>(4). Compute variance and <span class="math inline">95%</span> confidence interval</p>
+<p>The asymptotic variance of <span class="math inline"><em>ψ̂</em><sub><em>t</em></sub><sup>†</sup>(<em>γ</em><sub><em>t</em></sub>)</span> is estimated by <span class="math display">$$\sigma_t^{\dagger 2}=\frac{1}{nK}\sum_{k=1}^K\left\{\frac{1}{n_k-1}\sum_{i: S_i=k}\left\{\upsilon_t^\dagger\left(\widehat{\widetilde{P}}^{(-k)} ; \gamma_t\right)(\widetilde{O}_i)-\widehat{\psi}_t^{(k)\dagger}(\gamma_t)\right\}^2\right\}$$</span> A two-sided <span class="math inline">95%</span> Wald confidence interval for <span class="math inline"><em>ψ</em><sub><em>t</em></sub>(<em>P̃</em>; <em>γ</em><sub><em>t</em></sub>)</span> is given by <span class="math inline">$\widehat{\psi}^\dagger_t(\gamma_t)\pm z_{0.975}\frac{\sigma_t^\dagger}{\sqrt{n}}$</span>.</p>
+<h1 id="implementation">Implementation</h1>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(matrixStats)</span></code></pre></div>
+</div>
+<p>We now illustrate the use of <code>CompCausal</code> for estimating the CCCE, RTCE, and PPCE using a simulated dataset included with the package.</p>
+<h2 id="data">Data</h2>
+<p>The package includes a simulated dataset based on the TOIB study <span class="citation" data-cites="underwood2008topical">(<a href="#ref-underwood2008topical" role="doc-biblioref"><span class="nocase">Underwood et al.</span> 2008</a>)</span>. The TOIB study is a comprehensive cohort study on the effect of topical versus oral non-steroidal anti-inflammatory drugs (NSAIDs) in managing knee pain among older adults with chronic knee pain. In the analysis, the outcome of interest is Western Ontario and McMaster Universities Osteoarthritis Index (WOMAC) pain score (<span class="math inline">0 − 100</span>) at 12 months. Baseline covariates include age, baseline WOMAC pain score, expected pain one year later, and chronic pain grade.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(CompCausal)</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="do">## load data</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="fu">data</span>(ccohort)</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="do">## data structure</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="fu">str</span>(ccohort)</span></code></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>&#39;data.frame&#39;:   563 obs. of  8 variables:
+ $ Y           : num  26.7 72.1 55.3 NA 46 ...
+ $ M           : num  1 1 1 0 1 1 1 0 1 1 ...
+ $ R           : int  1 0 1 1 0 1 1 1 1 1 ...
+ $ t           : num  1 1 1 0 0 0 0 1 0 0 ...
+ $ age         : num  54 63 70 74 55 78 76 61 58 52 ...
+ $ womac_bq    : num  22.2 100 25.8 30.4 27.4 31.6 45.2 73 39.4 39.4 ...
+ $ expectationb: Factor w/ 3 levels &quot;Much/A little worse&quot;,..: 3 2 1 2 3 1 1 3 1 1 ...
+ $ ChronicPainb: Factor w/ 2 levels &quot;1-2&quot;,&quot;3-4&quot;: 1 2 1 2 1 1 1 1 2 1 ...</code></pre>
+</div>
+</div>
+<p>The dataset has 563 observations and 8 variables, which include:</p>
+<ul>
+<li>Y: WOMAC pain score at 12 months, continuous variable ranging from 0 to 100. NA indicate missing outcome.</li>
+<li>M: outcome missingness indicator, binary variable. <span class="math inline">1</span> if <span class="math inline"><em>Y</em></span> is observed, <span class="math inline">0</span> if <span class="math inline"><em>Y</em></span> is missing.</li>
+<li>R: randomization consent indicator, binary variable. <span class="math inline">1</span> for RCT, <span class="math inline">0</span> for OBS.</li>
+<li>t: treatment indicator, binary variable. <span class="math inline">1</span> for topical NSAIDs treatment group, <span class="math inline">0</span> for oral NSAIDs treatment group.</li>
+<li>age: age, continuous variable.</li>
+<li>womac_bq: WOMAC pain score at baseline, continuous variable ranging from 0 to 100. No missing value.</li>
+<li>expectationb: expected pain a year from now, categorical variable. Three levels: much/a little worse, about the same, a little/much better/free of pain.</li>
+<li>ChronicPainb: chronic pain grade, categorical variable. Two levels: 1-2, 3-4.</li>
+</ul>
+<h2 id="application">Application</h2>
+<p>The primary function is <code>est_psi()</code>, which returns point estimates, estimated variance and <span class="math inline">95%</span> Wald confidence interval for <span class="math inline"><em>ψ</em><sub><em>t</em></sub>(<em>P̃</em>; <em>γ</em><sub><em>t</em></sub>)</span>, <span class="math inline"><em>ψ</em><sub><em>t</em>, 0</sub>(<em>P̃</em>; <em>γ</em><sub><em>t</em></sub>)</span> and <span class="math inline"><em>ψ</em><sub><em>t</em>, 1</sub>(<em>P̃</em>)</span> under one or more pre-specified <span class="math inline"><em>γ</em><sub><em>t</em></sub></span>.</p>
+<p>Users need to input data and specify several parameters:</p>
+<ul>
+<li>Data: <span style="color: blue;">Y</span>, <span style="color: blue;">M</span>, <span style="color: blue;">R</span>, <span style="color: blue;">t</span>, <span style="color: blue;">X</span> (baseline covariates as a data frame)</li>
+<li>Estimand of interest: <span style="color: blue;">trt</span>=1 if estimating <span class="math inline"><em>E</em>[<em>Y</em>(1)]</span>, <span class="math inline"><em>E</em>[<em>Y</em>(1)|<em>R</em> = 0]</span> and <span class="math inline"><em>E</em>[<em>Y</em>(1)|<em>R</em> = 1]</span>; <span style="color: blue;">trt</span>=0 if estimating <span class="math inline"><em>E</em>[<em>Y</em>(0)]</span>, <span class="math inline"><em>E</em>[<em>Y</em>(0)|<em>R</em> = 0]</span> and <span class="math inline"><em>E</em>[<em>Y</em>(0)|<em>R</em> = 1]</span></li>
+<li>Sensitivity parameters: <span style="color: blue;">gamma</span>, a vector of <span class="math inline"><em>γ</em><sub><em>t</em></sub></span> value.</li>
+<li>Single index model settings <span class="citation" data-cites="redd2025sensiatrpackageconducting">(<a href="#ref-redd2025sensiatrpackageconducting" role="doc-biblioref">Redd et al. 2025</a>)</span>: <span style="color: blue;">kernel</span>, kernel smoothing, choices of Gaussian and Epanechnikov kernel; <span style="color: blue;">single_index_method</span>, types of constraints in estimation, choices of setting first coefficient to 1, norm of coefficients to 1, and bandwidth to 1; <span style="color: blue;">method</span>, optimization methods, default to <code>optim</code>; <span style="color: blue;">use_mave</span>, whether to apply MAVE <span class="citation" data-cites="mave_xia_2002 mave_wang_2008">(<a href="#ref-mave_xia_2002" role="doc-biblioref">Xia et al. 2002</a>; <a href="#ref-mave_wang_2008" role="doc-biblioref">Wang and Xia 2008</a>)</span> or cumulative sliced inverse regression method <span class="citation" data-cites="slice_zhu_2010">(<a href="#ref-slice_zhu_2010" role="doc-biblioref">Zhu et al. 2010</a>)</span> to estimate initial value of the coefficients, default to TRUE.</li>
+<li>Truncation methods: <span style="color: blue;">simple_trunc</span>=TRUE to apply quantile truncation of <span class="math inline">$\frac{1}{\pi_{t, r}(X)}$</span> and <span class="math inline">$\frac{1}{\eta_m(X, r, t)}$</span>, <span style="color: blue;">simple_trunc</span>=FALSE to apply tuning-free Huberization procedure <span class="citation" data-cites="tuning_wang_2021">(<a href="#ref-tuning_wang_2021" role="doc-biblioref">Wang et al. 2021</a>)</span> to influence functions. If <span style="color: blue;">simple_trunc</span>=TRUE, specify quantile truncation by setting <span style="color: blue;">quant</span> from 0 to 1.</li>
+<li>K-fold sample splitting: <span style="color: blue;">fold</span>=K, an integer. <span style="color: blue;">seed</span>, set.seed(seed).</li>
+</ul>
+<p>Here is an example of inferences for <span class="math inline"><em>ψ</em><sub>1</sub>(<em>P̃</em>; <em>γ</em><sub>1</sub>)</span>, <span class="math inline"><em>ψ</em><sub>1, 0</sub>(<em>P̃</em>; <em>γ</em><sub>1</sub>)</span> and <span class="math inline"><em>ψ</em><sub>1, 1</sub>(<em>P̃</em>)</span> under <span class="math inline"><em>γ</em><sub>1</sub> = 0, 0.5</span>, using 5-fold sample splitting, influence function truncation procedure and specific single index model settings.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="do">## data adaptive truncation</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>out <span class="ot">&lt;-</span> <span class="fu">with</span>(ccohort, {</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">est_psi</span>(Y, M, R, <span class="at">X =</span> <span class="fu">data.frame</span>(age, womac_bq, expectationb, ChronicPainb), </span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>          t, <span class="at">trt =</span> <span class="dv">1</span>, <span class="at">gamma =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">0.5</span>), <span class="at">fold =</span> <span class="dv">5</span>, <span class="at">seed =</span> <span class="dv">1</span>, <span class="at">IF_output =</span> <span class="cn">FALSE</span>,</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>          <span class="at">simple_trunc =</span> <span class="cn">FALSE</span>, <span class="at">quant =</span> <span class="cn">NULL</span>, <span class="at">kernel=</span><span class="st">&quot;dnorm&quot;</span>, </span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>          <span class="at">single_index_method=</span><span class="st">&quot;norm1coef&quot;</span>, <span class="at">method=</span><span class="st">&quot;optim&quot;</span>)</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>})</span></code></pre></div>
+</div>
+<p>Results are organized into a table:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="do">## organize result into data frame</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>res_out <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">est=</span><span class="fu">c</span>(out<span class="sc">$</span>est_trunc, out<span class="sc">$</span>est_trunc_R1[<span class="dv">1</span>], out<span class="sc">$</span>est_trunc_R0), </span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>                      <span class="at">var=</span><span class="fu">c</span>(out<span class="sc">$</span>var_trunc, out<span class="sc">$</span>var_trunc_R1[<span class="dv">1</span>], out<span class="sc">$</span>var_trunc_R0), </span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>                      <span class="at">lowerCI=</span><span class="fu">c</span>(out<span class="sc">$</span>lowerCI_trunc, out<span class="sc">$</span>lowerCI_trunc_R1[<span class="dv">1</span>], out<span class="sc">$</span>lowerCI_trunc_R0), </span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>                      <span class="at">upperCI=</span><span class="fu">c</span>(out<span class="sc">$</span>upperCI_trunc, out<span class="sc">$</span>upperCI_trunc_R1[<span class="dv">1</span>], out<span class="sc">$</span>upperCI_trunc_R0), </span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>                      <span class="at">gamma=</span><span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">0.5</span>, <span class="cn">NA</span>, <span class="dv">0</span>, <span class="fl">0.5</span>), <span class="at">type=</span><span class="fu">c</span>(<span class="st">&quot;CCCE&quot;</span>, <span class="st">&quot;CCCE&quot;</span>, <span class="st">&quot;RTCE&quot;</span>, <span class="st">&quot;PPCE&quot;</span>, <span class="st">&quot;PPCE&quot;</span>))</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>res_out2 <span class="ot">&lt;-</span> <span class="fu">as.matrix</span>(<span class="fu">round</span>(res_out[, <span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>], <span class="dv">2</span>))</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="fu">rownames</span>(res_out2) <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">&quot;$</span><span class="sc">\\</span><span class="st">psi_1(</span><span class="sc">\\</span><span class="st">widetilde{P}; 0)$&quot;</span>, <span class="st">&quot;$</span><span class="sc">\\</span><span class="st">psi_1(</span><span class="sc">\\</span><span class="st">widetilde{P}; 0.5)$&quot;</span>, <span class="st">&quot;$</span><span class="sc">\\</span><span class="st">psi_{1,1}(</span><span class="sc">\\</span><span class="st">widetilde{P})$&quot;</span>,</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>                        <span class="st">&quot;$</span><span class="sc">\\</span><span class="st">psi_{1,0}(</span><span class="sc">\\</span><span class="st">widetilde{P}; 0)$&quot;</span>, <span class="st">&quot;$</span><span class="sc">\\</span><span class="st">psi_{1,0}(</span><span class="sc">\\</span><span class="st">widetilde{P}; 0.5)$&quot;</span>)</span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a><span class="do">## present result</span></span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(res_out2, <span class="at">col.names=</span><span class="fu">c</span>(<span class="st">&quot;Estimates&quot;</span>, <span class="st">&quot;Var&quot;</span>, <span class="st">&quot;Lower CI&quot;</span>, <span class="st">&quot;Upper CI&quot;</span>))</span></code></pre></div>
+<div class="cell-output-display">
+<table class="caption-top">
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: right;">Estimates</th>
+<th style="text-align: right;">Var</th>
+<th style="text-align: right;">Lower CI</th>
+<th style="text-align: right;">Upper CI</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline"><em>ψ</em><sub>1</sub>(<em>P̃</em>; 0)</span></td>
+<td style="text-align: right;">40.12</td>
+<td style="text-align: right;">2.16</td>
+<td style="text-align: right;">37.24</td>
+<td style="text-align: right;">43.00</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline"><em>ψ</em><sub>1</sub>(<em>P̃</em>; 0.5)</span></td>
+<td style="text-align: right;">40.44</td>
+<td style="text-align: right;">2.19</td>
+<td style="text-align: right;">37.54</td>
+<td style="text-align: right;">43.34</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline"><em>ψ</em><sub>1, 1</sub>(<em>P̃</em>)</span></td>
+<td style="text-align: right;">38.50</td>
+<td style="text-align: right;">4.72</td>
+<td style="text-align: right;">34.24</td>
+<td style="text-align: right;">42.76</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline"><em>ψ</em><sub>1, 0</sub>(<em>P̃</em>; 0)</span></td>
+<td style="text-align: right;">41.70</td>
+<td style="text-align: right;">3.95</td>
+<td style="text-align: right;">37.80</td>
+<td style="text-align: right;">45.60</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline"><em>ψ</em><sub>1, 0</sub>(<em>P̃</em>; 0.5)</span></td>
+<td style="text-align: right;">42.33</td>
+<td style="text-align: right;">4.04</td>
+<td style="text-align: right;">38.39</td>
+<td style="text-align: right;">46.26</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<p>To estimate treatment effects such as <span class="math inline"><em>ψ</em><sub>1</sub>(<em>P̃</em>; <em>γ</em><sub>1</sub>) − <em>ψ</em><sub>0</sub>(<em>P̃</em>; <em>γ</em><sub>0</sub>)</span>, the estimated influence functions must be retained so that the covariance between the two estimators can be properly accounted for when computing standard errors. Note that to make sure the influence functions align for each individuals under <span class="math inline"><em>t</em> = 1</span> and <span class="math inline"><em>t</em> = 0</span>, it is advised that <span style="color: blue;">seed</span> is set to the same value under <span class="math inline"><em>t</em> = 1</span> and <span class="math inline"><em>t</em> = 0</span>.</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="do">## t=1</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>out_t1 <span class="ot">&lt;-</span> <span class="fu">with</span>(ccohort, {</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">est_psi</span>(Y, M, R, <span class="at">X =</span> <span class="fu">data.frame</span>(age, womac_bq, expectationb, ChronicPainb), </span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>          t, <span class="at">trt =</span> <span class="dv">1</span>, <span class="at">gamma =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">0.5</span>), <span class="at">fold =</span> <span class="dv">5</span>, <span class="at">seed =</span> <span class="dv">1</span>, <span class="at">IF_output =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>          <span class="at">simple_trunc =</span> <span class="cn">FALSE</span>, <span class="at">quant =</span> <span class="cn">NULL</span>, <span class="at">kernel=</span><span class="st">&quot;dnorm&quot;</span>, </span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>          <span class="at">single_index_method=</span><span class="st">&quot;norm1coef&quot;</span>, <span class="at">method=</span><span class="st">&quot;optim&quot;</span>)</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>})</span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a><span class="do">## t=0</span></span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>out_t0 <span class="ot">&lt;-</span> <span class="fu">with</span>(ccohort, {</span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">est_psi</span>(Y, M, R, <span class="at">X =</span> <span class="fu">data.frame</span>(age, womac_bq, expectationb, ChronicPainb), </span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>          t, <span class="at">trt =</span> <span class="dv">0</span>, <span class="at">gamma =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">0.5</span>), <span class="at">fold =</span> <span class="dv">5</span>, <span class="at">seed =</span> <span class="dv">1</span>, <span class="at">IF_output =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>          <span class="at">simple_trunc =</span> <span class="cn">FALSE</span>, <span class="at">quant =</span> <span class="cn">NULL</span>, <span class="at">kernel=</span><span class="st">&quot;dnorm&quot;</span>, </span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>          <span class="at">single_index_method=</span><span class="st">&quot;norm1coef&quot;</span>, <span class="at">method=</span><span class="st">&quot;optim&quot;</span>)</span>
+<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>})</span></code></pre></div>
+</div>
+<p>Results are organized into a table:</p>
+<div class="cell">
+<div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="do">## data frame for results</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>res_out_diff <span class="ot">&lt;-</span> <span class="fu">expand.grid</span>(<span class="at">gamma1=</span><span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">0.5</span>), <span class="at">gamma0=</span><span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">0.5</span>), <span class="at">type=</span><span class="fu">c</span>(<span class="st">&quot;CCCE&quot;</span>, <span class="st">&quot;PPCE&quot;</span>))</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>res_out_diff <span class="ot">&lt;-</span> <span class="fu">rbind</span>(res_out_diff, <span class="fu">data.frame</span>(<span class="at">gamma1=</span><span class="cn">NA</span>, <span class="at">gamma0=</span><span class="cn">NA</span>, <span class="at">type=</span><span class="st">&quot;RTCE&quot;</span>))</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>res_out_diff<span class="sc">$</span>est <span class="ot">&lt;-</span> <span class="dv">0</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>res_out_diff<span class="sc">$</span>var <span class="ot">&lt;-</span> <span class="dv">0</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a><span class="do">## compute variance</span></span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>scale_n <span class="ot">&lt;-</span> <span class="dv">1</span> <span class="sc">/</span> <span class="fu">dim</span>(ccohort)[<span class="dv">1</span>]</span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>fold_idx <span class="ot">&lt;-</span> <span class="fu">split</span>(<span class="fu">seq_along</span>(out_t1<span class="sc">$</span>fold_index_l), out_t1<span class="sc">$</span>fold_index_l)</span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>t1_IF_mat <span class="ot">&lt;-</span> <span class="fu">t</span>(<span class="fu">do.call</span>(rbind, out_t1<span class="sc">$</span>IF_trunc))</span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>t1_IF_R0_mat <span class="ot">&lt;-</span> <span class="fu">t</span>(<span class="fu">do.call</span>(rbind, out_t1<span class="sc">$</span>IF_trunc_R0))</span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a>t1_IF_R1_mat <span class="ot">&lt;-</span> <span class="fu">t</span>(<span class="fu">do.call</span>(rbind, out_t1<span class="sc">$</span>IF_trunc_R1))</span>
+<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a>res_out_diff<span class="sc">$</span>est[<span class="fu">which</span>(res_out_diff<span class="sc">$</span>type<span class="sc">==</span><span class="st">&quot;RTCE&quot;</span>)] <span class="ot">&lt;-</span> out_t1<span class="sc">$</span>est_trunc_R1[<span class="dv">1</span>]<span class="sc">-</span>out_t0<span class="sc">$</span>est_trunc_R1[<span class="dv">1</span>]</span>
+<span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-18"><a href="#cb7-18" aria-hidden="true" tabindex="-1"></a>IF_R1_diff <span class="ot">&lt;-</span> t1_IF_R1_mat <span class="sc">-</span> out_t0<span class="sc">$</span>IF_trunc_R1[[<span class="dv">1</span>]]</span>
+<span id="cb7-19"><a href="#cb7-19" aria-hidden="true" tabindex="-1"></a>var_R1_temp <span class="ot">&lt;-</span> <span class="fu">vapply</span>(fold_idx, <span class="cf">function</span>(id) <span class="fu">colVars</span>(IF_R1_diff[id, ]), <span class="fu">numeric</span>(<span class="dv">2</span>))</span>
+<span id="cb7-20"><a href="#cb7-20" aria-hidden="true" tabindex="-1"></a>res_out_diff<span class="sc">$</span>var[<span class="fu">which</span>(res_out_diff<span class="sc">$</span>type<span class="sc">==</span><span class="st">&quot;RTCE&quot;</span>)] <span class="ot">&lt;-</span> <span class="fu">rowMeans</span>(var_R1_temp)[<span class="dv">1</span>]<span class="sc">*</span>scale_n</span>
+<span id="cb7-21"><a href="#cb7-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-22"><a href="#cb7-22" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (g_0 <span class="cf">in</span> <span class="fu">seq_along</span>(<span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">0.5</span>))) {</span>
+<span id="cb7-23"><a href="#cb7-23" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb7-24"><a href="#cb7-24" aria-hidden="true" tabindex="-1"></a>  IF_diff    <span class="ot">&lt;-</span> t1_IF_mat <span class="sc">-</span> out_t0<span class="sc">$</span>IF_trunc[[g_0]]</span>
+<span id="cb7-25"><a href="#cb7-25" aria-hidden="true" tabindex="-1"></a>  IF_R0_diff <span class="ot">&lt;-</span> t1_IF_R0_mat <span class="sc">-</span> out_t0<span class="sc">$</span>IF_trunc_R0[[g_0]]</span>
+<span id="cb7-26"><a href="#cb7-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-27"><a href="#cb7-27" aria-hidden="true" tabindex="-1"></a>  var_temp    <span class="ot">&lt;-</span> <span class="fu">vapply</span>(fold_idx, <span class="cf">function</span>(id) <span class="fu">colVars</span>(IF_diff[id, ]),    <span class="fu">numeric</span>(<span class="dv">2</span>))</span>
+<span id="cb7-28"><a href="#cb7-28" aria-hidden="true" tabindex="-1"></a>  var_R0_temp <span class="ot">&lt;-</span> <span class="fu">vapply</span>(fold_idx, <span class="cf">function</span>(id) <span class="fu">colVars</span>(IF_R0_diff[id, ]), <span class="fu">numeric</span>(<span class="dv">2</span>))</span>
+<span id="cb7-29"><a href="#cb7-29" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-30"><a href="#cb7-30" aria-hidden="true" tabindex="-1"></a>  indx_CCCE <span class="ot">&lt;-</span> <span class="fu">which</span>(res_out_diff<span class="sc">$</span>gamma0<span class="sc">==</span><span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">0.5</span>)[g_0]<span class="sc">&amp;</span>res_out_diff<span class="sc">$</span>type<span class="sc">==</span><span class="st">&quot;CCCE&quot;</span>)</span>
+<span id="cb7-31"><a href="#cb7-31" aria-hidden="true" tabindex="-1"></a>  res_out_diff<span class="sc">$</span>est[indx_CCCE] <span class="ot">&lt;-</span> out_t1<span class="sc">$</span>est_trunc<span class="sc">-</span>out_t0<span class="sc">$</span>est_trunc</span>
+<span id="cb7-32"><a href="#cb7-32" aria-hidden="true" tabindex="-1"></a>  res_out_diff<span class="sc">$</span>var[indx_CCCE] <span class="ot">&lt;-</span> <span class="fu">rowMeans</span>(var_temp)<span class="sc">*</span>scale_n</span>
+<span id="cb7-33"><a href="#cb7-33" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb7-34"><a href="#cb7-34" aria-hidden="true" tabindex="-1"></a>  indx_PPCE <span class="ot">&lt;-</span> <span class="fu">which</span>(res_out_diff<span class="sc">$</span>gamma0<span class="sc">==</span><span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">0.5</span>)[g_0]<span class="sc">&amp;</span>res_out_diff<span class="sc">$</span>type<span class="sc">==</span><span class="st">&quot;PPCE&quot;</span>)</span>
+<span id="cb7-35"><a href="#cb7-35" aria-hidden="true" tabindex="-1"></a>  res_out_diff<span class="sc">$</span>est[indx_PPCE] <span class="ot">&lt;-</span> out_t1<span class="sc">$</span>est_trunc_R0<span class="sc">-</span>out_t0<span class="sc">$</span>est_trunc_R0</span>
+<span id="cb7-36"><a href="#cb7-36" aria-hidden="true" tabindex="-1"></a>  res_out_diff<span class="sc">$</span>var[indx_PPCE] <span class="ot">&lt;-</span> <span class="fu">rowMeans</span>(var_R0_temp)<span class="sc">*</span>scale_n</span>
+<span id="cb7-37"><a href="#cb7-37" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-38"><a href="#cb7-38" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb7-39"><a href="#cb7-39" aria-hidden="true" tabindex="-1"></a><span class="do">## 95% CI</span></span>
+<span id="cb7-40"><a href="#cb7-40" aria-hidden="true" tabindex="-1"></a>res_out_diff<span class="sc">$</span>lowerCI <span class="ot">&lt;-</span> res_out_diff<span class="sc">$</span>est<span class="sc">-</span><span class="fu">qnorm</span>(<span class="fl">0.975</span>)<span class="sc">*</span><span class="fu">sqrt</span>(res_out_diff<span class="sc">$</span>var)</span>
+<span id="cb7-41"><a href="#cb7-41" aria-hidden="true" tabindex="-1"></a>res_out_diff<span class="sc">$</span>upperCI <span class="ot">&lt;-</span> res_out_diff<span class="sc">$</span>est<span class="sc">+</span><span class="fu">qnorm</span>(<span class="fl">0.975</span>)<span class="sc">*</span><span class="fu">sqrt</span>(res_out_diff<span class="sc">$</span>var)</span>
+<span id="cb7-42"><a href="#cb7-42" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-43"><a href="#cb7-43" aria-hidden="true" tabindex="-1"></a><span class="do">## present result</span></span>
+<span id="cb7-44"><a href="#cb7-44" aria-hidden="true" tabindex="-1"></a>res_out_diff2 <span class="ot">&lt;-</span> <span class="fu">as.matrix</span>(<span class="fu">round</span>(res_out_diff[, <span class="dv">4</span><span class="sc">:</span><span class="dv">7</span>], <span class="dv">2</span>))</span>
+<span id="cb7-45"><a href="#cb7-45" aria-hidden="true" tabindex="-1"></a><span class="fu">rownames</span>(res_out_diff2) <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">&quot;$</span><span class="sc">\\</span><span class="st">psi_1(</span><span class="sc">\\</span><span class="st">widetilde{P}; 0)-</span><span class="sc">\\</span><span class="st">psi_0(</span><span class="sc">\\</span><span class="st">widetilde{P}; 0)$&quot;</span>, <span class="st">&quot;$</span><span class="sc">\\</span><span class="st">psi_1(</span><span class="sc">\\</span><span class="st">widetilde{P}; 0.5)-</span><span class="sc">\\</span><span class="st">psi_0(</span><span class="sc">\\</span><span class="st">widetilde{P}; 0)$&quot;</span>, </span>
+<span id="cb7-46"><a href="#cb7-46" aria-hidden="true" tabindex="-1"></a>                             <span class="st">&quot;$</span><span class="sc">\\</span><span class="st">psi_1(</span><span class="sc">\\</span><span class="st">widetilde{P}; 0)-</span><span class="sc">\\</span><span class="st">psi_0(</span><span class="sc">\\</span><span class="st">widetilde{P}; 0.5)$&quot;</span>, <span class="st">&quot;$</span><span class="sc">\\</span><span class="st">psi_1(</span><span class="sc">\\</span><span class="st">widetilde{P}; 0.5)-</span><span class="sc">\\</span><span class="st">psi_0(</span><span class="sc">\\</span><span class="st">widetilde{P}; 0.5)$&quot;</span>,</span>
+<span id="cb7-47"><a href="#cb7-47" aria-hidden="true" tabindex="-1"></a>                             <span class="st">&quot;$</span><span class="sc">\\</span><span class="st">psi_{1,0}(</span><span class="sc">\\</span><span class="st">widetilde{P}; 0)-</span><span class="sc">\\</span><span class="st">psi_{0,0}(</span><span class="sc">\\</span><span class="st">widetilde{P}; 0)$&quot;</span>, <span class="st">&quot;$</span><span class="sc">\\</span><span class="st">psi_{1,0}(</span><span class="sc">\\</span><span class="st">widetilde{P}; 0.5)-</span><span class="sc">\\</span><span class="st">psi_{0,0}(</span><span class="sc">\\</span><span class="st">widetilde{P}; 0)$&quot;</span>,</span>
+<span id="cb7-48"><a href="#cb7-48" aria-hidden="true" tabindex="-1"></a>                             <span class="st">&quot;$</span><span class="sc">\\</span><span class="st">psi_{1,0}(</span><span class="sc">\\</span><span class="st">widetilde{P}; 0)-</span><span class="sc">\\</span><span class="st">psi_{0,0}(</span><span class="sc">\\</span><span class="st">widetilde{P}; 0.5)$&quot;</span>, <span class="st">&quot;$</span><span class="sc">\\</span><span class="st">psi_{1,0}(</span><span class="sc">\\</span><span class="st">widetilde{P}; 0.5)-</span><span class="sc">\\</span><span class="st">psi_{0,0}(</span><span class="sc">\\</span><span class="st">widetilde{P}; 0.5)$&quot;</span>, </span>
+<span id="cb7-49"><a href="#cb7-49" aria-hidden="true" tabindex="-1"></a>                             <span class="st">&quot;$</span><span class="sc">\\</span><span class="st">psi_{1,1}(</span><span class="sc">\\</span><span class="st">widetilde{P})-</span><span class="sc">\\</span><span class="st">psi_{0,1}(</span><span class="sc">\\</span><span class="st">widetilde{P})$&quot;</span>)</span>
+<span id="cb7-50"><a href="#cb7-50" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(res_out_diff2, <span class="at">col.names=</span><span class="fu">c</span>(<span class="st">&quot;Estimates&quot;</span>, <span class="st">&quot;Var&quot;</span>, <span class="st">&quot;Lower CI&quot;</span>, <span class="st">&quot;Upper CI&quot;</span>))</span></code></pre></div>
+<div class="cell-output-display">
+<table class="caption-top">
+<colgroup>
+<col style="width: 65%">
+<col style="width: 10%">
+<col style="width: 5%">
+<col style="width: 9%">
+<col style="width: 9%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: right;">Estimates</th>
+<th style="text-align: right;">Var</th>
+<th style="text-align: right;">Lower CI</th>
+<th style="text-align: right;">Upper CI</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline"><em>ψ</em><sub>1</sub>(<em>P̃</em>; 0) − <em>ψ</em><sub>0</sub>(<em>P̃</em>; 0)</span></td>
+<td style="text-align: right;">-0.69</td>
+<td style="text-align: right;">4.14</td>
+<td style="text-align: right;">-4.68</td>
+<td style="text-align: right;">3.30</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline"><em>ψ</em><sub>1</sub>(<em>P̃</em>; 0.5) − <em>ψ</em><sub>0</sub>(<em>P̃</em>; 0)</span></td>
+<td style="text-align: right;">-0.88</td>
+<td style="text-align: right;">4.16</td>
+<td style="text-align: right;">-4.88</td>
+<td style="text-align: right;">3.12</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline"><em>ψ</em><sub>1</sub>(<em>P̃</em>; 0) − <em>ψ</em><sub>0</sub>(<em>P̃</em>; 0.5)</span></td>
+<td style="text-align: right;">-0.69</td>
+<td style="text-align: right;">4.15</td>
+<td style="text-align: right;">-4.68</td>
+<td style="text-align: right;">3.30</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline"><em>ψ</em><sub>1</sub>(<em>P̃</em>; 0.5) − <em>ψ</em><sub>0</sub>(<em>P̃</em>; 0.5)</span></td>
+<td style="text-align: right;">-0.88</td>
+<td style="text-align: right;">4.17</td>
+<td style="text-align: right;">-4.88</td>
+<td style="text-align: right;">3.12</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline"><em>ψ</em><sub>1, 0</sub>(<em>P̃</em>; 0) − <em>ψ</em><sub>0, 0</sub>(<em>P̃</em>; 0)</span></td>
+<td style="text-align: right;">-1.45</td>
+<td style="text-align: right;">8.40</td>
+<td style="text-align: right;">-7.13</td>
+<td style="text-align: right;">4.23</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline"><em>ψ</em><sub>1, 0</sub>(<em>P̃</em>; 0.5) − <em>ψ</em><sub>0, 0</sub>(<em>P̃</em>; 0)</span></td>
+<td style="text-align: right;">-1.82</td>
+<td style="text-align: right;">8.45</td>
+<td style="text-align: right;">-7.52</td>
+<td style="text-align: right;">3.88</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline"><em>ψ</em><sub>1, 0</sub>(<em>P̃</em>; 0) − <em>ψ</em><sub>0, 0</sub>(<em>P̃</em>; 0.5)</span></td>
+<td style="text-align: right;">-1.45</td>
+<td style="text-align: right;">8.43</td>
+<td style="text-align: right;">-7.14</td>
+<td style="text-align: right;">4.24</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline"><em>ψ</em><sub>1, 0</sub>(<em>P̃</em>; 0.5) − <em>ψ</em><sub>0, 0</sub>(<em>P̃</em>; 0.5)</span></td>
+<td style="text-align: right;">-1.82</td>
+<td style="text-align: right;">8.49</td>
+<td style="text-align: right;">-7.53</td>
+<td style="text-align: right;">3.89</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline"><em>ψ</em><sub>1, 1</sub>(<em>P̃</em>) − <em>ψ</em><sub>0, 1</sub>(<em>P̃</em>)</span></td>
+<td style="text-align: right;">0.22</td>
+<td style="text-align: right;">8.13</td>
+<td style="text-align: right;">-5.37</td>
+<td style="text-align: right;">5.81</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<h1 class="unnumbered" id="references">References</h1>
+<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-chiang2012new" class="csl-entry" role="listitem">
+Chiang, Chin-Tsang, and Ming-Yueh Huang. 2012. <span>“New Estimation and Inference Procedures for a Single-Index Conditional Distribution Model.”</span> <em>Journal of Multivariate Analysis</em> 111: 271–85.
+</div>
+<div id="ref-hastie1990tibshirani" class="csl-entry" role="listitem">
+<span class="nocase">Hastie, Trevor et al.</span> 1990. <span>“Tibshirani: Generalized Additive Models.”</span> <em>London: Chapman and Hall</em> 1931 (11): 683–741.
+</div>
+<div id="ref-redd2025sensiatrpackageconducting" class="csl-entry" role="listitem">
+Redd, Andrew, Yujing Gao, Bonnie B. Smith, Ravi Varadhan, Andrea J. Apter, and Daniel O. Scharfstein. 2025. <em>SensIAT: An r Package for Conducting Sensitivity Analysis of Randomized Trials with Irregular Assessment Times</em>. <a href="https://arxiv.org/abs/2509.22389">https://arxiv.org/abs/2509.22389</a>.
+</div>
+<div id="ref-underwood2008topical" class="csl-entry" role="listitem">
+<span class="nocase">Underwood, Martin, Deborah Ashby, Dawn Carnes, et al.</span> 2008. <span>“Topical or Oral Ibuprofen for Chronic Knee Pain in Older People. The TOIB Study.”</span> <em>Health Technology Assessment</em>.
+</div>
+<div id="ref-mave_wang_2008" class="csl-entry" role="listitem">
+Wang, Hansheng, and Yingcun Xia. 2008. <span>“Sliced Regression for Dimension Reduction.”</span> <em>Journal of the American Statistical Association</em> 103 (482): 811–21.
+</div>
+<div id="ref-tuning_wang_2021" class="csl-entry" role="listitem">
+Wang, Lili, Chao Zheng, Wen Zhou, and Wen-Xin Zhou. 2021. <span>“A New Principle for Tuning-Free Huber Regression.”</span> <em>Statistica Sinica</em> 31 (4): 2153–77.
+</div>
+<div id="ref-mave_xia_2002" class="csl-entry" role="listitem">
+Xia, Yingcun, Howell Tong, W. K. Li, and Li-Xing Zhu. 2002. <span>“An Adaptive Estimation of Dimension Reduction Space.”</span> <em>Journal of the Royal Statistical Society: Series B (Statistical Methodology)</em> 64 (3): 363–410. <a href="https://rss.onlinelibrary.wiley.com/doi/abs/10.1111/1467-9868.03411">https://rss.onlinelibrary.wiley.com/doi/abs/10.1111/1467-9868.03411</a>.
+</div>
+<div id="ref-slice_zhu_2010" class="csl-entry" role="listitem">
+Zhu, Li-Ping, Li-Xing Zhu, and Zheng-Hui Feng. 2010. <span>“Dimension Reduction in Regressions Through Cumulative Slicing Estimation.”</span> <em>Journal of the American Statistical Association</em> 105 (492): 1455–66.
+</div>
+</div>
+
+
+
+
+
+</body></html>
